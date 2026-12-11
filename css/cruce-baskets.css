@@ -1,0 +1,320 @@
+.cruce-baskets {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  height: 33%;
+}
+
+.basket {
+  --basket-color: var(--green);
+  --basket-soft: var(--green-soft);
+  --basket-deep: var(--green-deep);
+  --basket-edge: var(--green-edge);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.1rem;
+  padding: 0.45rem 0.35rem 0.55rem;
+  overflow: hidden;
+  border: var(--rim);
+  border-radius: 26px 26px 30px 30px;
+    background:
+    radial-gradient(color-mix(in srgb, var(--basket-color) 55%, transparent) 2px, transparent 2.6px) 0 0 / 18px 18px,
+    linear-gradient(180deg, color-mix(in srgb, var(--basket-color) 38%, var(--white)) 0%, var(--basket-soft) 58%);
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  touch-action: manipulation;
+}
+
+.basket--moderate {
+  --basket-color: var(--yellow);
+  --basket-soft: var(--yellow-soft);
+  --basket-deep: var(--yellow-deep);
+  --basket-edge: var(--yellow-edge);
+}
+
+.basket--occasional {
+  --basket-color: var(--red);
+  --basket-soft: var(--red-soft);
+  --basket-deep: var(--red-deep);
+  --basket-edge: var(--red-edge);
+}
+
+.basket::before {
+  content: "";
+  position: absolute;
+  inset: 0.45rem;
+  z-index: 1;
+  border: 3px dashed color-mix(in srgb, var(--basket-deep) 38%, transparent);
+  border-radius: 20px 20px 24px 24px;
+  pointer-events: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.basket::after {
+  content: "▼";
+  position: absolute;
+  top: 0.8rem;
+  left: 50%;
+  z-index: 1;
+  color: var(--basket-deep);
+  font-size: 0.85rem;
+  opacity: 0.35;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: dropHint 1.6s ease-in-out infinite;
+}
+
+@keyframes dropHint {
+  50% {
+    transform: translate(-50%, 4px);
+    opacity: 0.6;
+  }
+}
+
+.basket.is-over::before {
+  border-color: var(--basket-soft);
+}
+
+.basket.is-over::after {
+  opacity: 1;
+}
+
+.basket.is-correct::after,
+.basket.is-wrong::after {
+  display: none;
+}
+
+.basket-img {
+  position: relative;
+  z-index: 2;
+  width: min(88%, 136px);
+  max-height: 62%;
+  margin-bottom: 0.35rem;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 5px rgba(var(--ink-rgb), 0.25));
+  transition: transform 0.16s ease;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.basket-label {
+  position: relative;
+  z-index: 2;
+  padding: 0.2rem 0.95rem 0.3rem;
+  border: 3px solid var(--white);
+  border-radius: 14px;
+  background: var(--basket-deep);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--basket-deep) 60%, var(--ink));
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.3vw, 1.3rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  transform: rotate(-2deg);
+}
+
+.basket--moderate .basket-label {
+  background: var(--yellow);
+  box-shadow: 0 4px 0 var(--yellow-deep);
+  color: var(--ink);
+  transform: rotate(1.5deg);
+}
+
+.basket--occasional .basket-label {
+  transform: rotate(-1.5deg);
+}
+
+.basket-sub {
+  position: relative;
+  z-index: 2;
+  margin-top: 0.3rem;
+  margin-bottom: 1rem;
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+@media (hover: hover) {
+  .basket:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 0 var(--basket-edge);
+  }
+
+  .basket:hover .basket-img {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+
+.basket.is-over {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 0 0 4px var(--basket-color), 0 10px 0 var(--basket-edge);
+}
+
+.basket.is-over .basket-img {
+  transform: translateY(-7px) scale(1.1);
+}
+
+.basket.is-correct {
+  animation: basketPop 0.45s ease;
+}
+
+.basket.is-correct .basket-img {
+  animation: basketImgPop 0.45s ease;
+}
+
+.basket.is-wrong {
+  animation: shake 0.34s ease;
+  border-color: var(--red-deep);
+  box-shadow: 0 0 0 4px var(--red), 0 6px 0 var(--red-edge);
+}
+
+@keyframes basketPop {
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 0 0 0 var(--basket-color), 0 6px 0 var(--basket-edge);
+  }
+  35% {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 0 0 0 6px var(--basket-color), 0 10px 0 var(--basket-edge);
+  }
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 0 0 0 transparent, 0 6px 0 var(--basket-edge);
+  }
+}
+
+@keyframes basketImgPop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-10px) scale(1.12) rotate(-3deg);
+  }
+  65% {
+    transform: translateY(2px) scale(0.96);
+  }
+}
+
+.basket-badge {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: -1.25rem;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  color: var(--paper);
+  font-size: var(--fs-md);
+  font-weight: 800;
+  pointer-events: none;
+  animation: badgePop 0.8s ease forwards;
+}
+
+.basket-badge--ok {
+  background: var(--green-deep);
+}
+
+.basket-badge--no {
+  background: var(--red-deep);
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  25% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-14px) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.basket-splash {
+  position: absolute;
+  z-index: 24;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 3px solid var(--splash-color, var(--green));
+  border-radius: 50%;
+  pointer-events: none;
+  animation: basketSplash 0.5s ease-out forwards;
+}
+
+@keyframes basketSplash {
+  0% {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .cruce-board {
+    border-radius: var(--radius-lg);
+  }
+
+  .cruce-belt {
+    top: 0.55rem;
+    left: 0.55rem;
+    right: 0.55rem;
+    height: 56%;
+    border-radius: 18px;
+  }
+
+  .cruce-baskets {
+    left: 0.55rem;
+    right: 0.55rem;
+    bottom: 0.55rem;
+    gap: 0.4rem;
+    height: 35%;
+  }
+
+  .basket {
+    padding: 0.4rem 0.2rem 0.45rem;
+    border-radius: 16px 16px 20px 20px;
+  }
+
+  .basket-img {
+    width: min(80%, 100px);
+    max-height: 54%;
+  }
+
+  .basket-label {
+    padding: 0.1rem 0.55rem 0.2rem;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .basket-sub {
+    display: none;
+  }
+}

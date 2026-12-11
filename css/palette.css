@@ -1,0 +1,64 @@
+:root {
+  --rose: #f9d8d3;
+  --coral: #ff828d;
+  --purple: #8635cf;
+  --lilac: #f3deff;
+  --mint: #add5d5;
+
+  --rose-soft: color-mix(in srgb, var(--rose) 42%, var(--white));
+  --rose-deep: color-mix(in srgb, var(--coral) 72%, var(--ink));
+  --coral-soft: color-mix(in srgb, var(--coral) 22%, var(--white));
+  --coral-deep: color-mix(in srgb, var(--coral) 78%, var(--purple));
+  --coral-ink: color-mix(in srgb, var(--coral) 40%, var(--ink));
+  --purple-soft: color-mix(in srgb, var(--purple) 13%, var(--white));
+  --purple-deep: color-mix(in srgb, var(--purple) 80%, var(--ink));
+  --lilac-soft: color-mix(in srgb, var(--lilac) 55%, var(--white));
+  --lilac-deep: color-mix(in srgb, var(--lilac) 58%, var(--purple));
+  --mint-soft: color-mix(in srgb, var(--mint) 38%, var(--white));
+  --mint-deep: color-mix(in srgb, var(--mint) 76%, var(--ink));
+  --mint-ink: color-mix(in srgb, var(--mint) 30%, var(--ink));
+
+  --white: #ffffff;
+  --ink: #40243f;
+  --ink-soft: color-mix(in srgb, var(--ink) 62%, var(--rose));
+  --ink-faint: color-mix(in srgb, var(--ink) 38%, var(--rose));
+  --line: color-mix(in srgb, var(--rose) 58%, var(--white));
+  --paper: #fffafb;
+  --cream: color-mix(in srgb, var(--rose) 16%, var(--white));
+  --cream-deep: color-mix(in srgb, var(--rose) 34%, var(--white));
+  --on-dark-soft: color-mix(in srgb, var(--rose) 70%, var(--white));
+
+  --green: #b7e3c0;
+  --green-deep: #2f6b45;
+  --green-soft: color-mix(in srgb, var(--green) 34%, var(--white));
+  --green-edge: color-mix(in srgb, var(--green) 74%, var(--green-deep));
+
+  --yellow: #fbe7a8;
+  --yellow-deep: #8a6415;
+  --yellow-ink: #6b4c0d;
+  --yellow-soft: color-mix(in srgb, var(--yellow) 36%, var(--white));
+  --yellow-edge: color-mix(in srgb, var(--yellow) 70%, var(--yellow-deep));
+
+  --red: #ffb3bb;
+  --red-deep: #b03a4a;
+  --red-soft: color-mix(in srgb, var(--red) 36%, var(--white));
+  --red-edge: color-mix(in srgb, var(--red) 70%, var(--red-deep));
+
+  --accent: var(--coral);
+  --accent-deep: var(--coral-deep);
+  --accent-soft: var(--coral-soft);
+  --accent-edge: var(--coral-deep);
+
+  --sky: var(--mint-soft);
+  --blue: var(--lilac-deep);
+  --blue-soft: var(--lilac);
+  --blue-edge: color-mix(in srgb, var(--lilac) 62%, var(--purple));
+  --pink: var(--rose);
+  --pink-soft: var(--rose-soft);
+  --neutral-edge: color-mix(in srgb, var(--rose) 62%, var(--ink));
+
+  --ink-rgb: 64, 36, 63;
+  --coral-rgb: 255, 130, 141;
+  --dot-color: color-mix(in srgb, var(--purple) 13%, transparent);
+  --shadow-tint: rgba(var(--ink-rgb), 0.12);
+}

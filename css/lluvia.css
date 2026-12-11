@@ -1,0 +1,229 @@
+.lluvia-board {
+  position: relative;
+  min-height: 22rem;
+  overflow: hidden;
+  --board-radius: var(--radius-xl);
+  border: var(--rim);
+  border-radius: var(--board-radius);
+  background:
+    radial-gradient(circle at 88% 10%, rgba(255, 244, 200, 0.75), transparent 36%),
+    radial-gradient(ellipse 80% 40% at 50% 100%, rgba(255, 214, 160, 0.5), transparent 70%),
+    linear-gradient(180deg, var(--blue) 0%, var(--blue-soft) 52%, var(--accent-soft) 100%);
+  background-clip: padding-box;
+  box-shadow: 0 8px 0 var(--blue-edge), 0 26px 40px -16px rgba(var(--ink-rgb), 0.3);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lluvia-board::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 10% 0;
+  height: 34%;
+  background:
+    radial-gradient(ellipse 46% 100% at 12% 100%, color-mix(in srgb, var(--green) 55%, transparent) 0 62%, transparent 63%),
+    radial-gradient(ellipse 54% 78% at 60% 100%, color-mix(in srgb, var(--lilac-deep) 38%, transparent) 0 62%, transparent 63%),
+    radial-gradient(ellipse 40% 90% at 100% 100%, color-mix(in srgb, var(--green) 40%, transparent) 0 62%, transparent 63%);
+  pointer-events: none;
+}
+
+.lluvia-board::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 45% 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 16% 24%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 34% 10%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 74% 32%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 52% 44%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 92% 50%, #fff 0 1.5px, transparent 2.5px);
+  animation: twinkle 3.2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; }
+  to { opacity: 0.85; }
+}
+
+.lluvia-board.is-hit {
+  animation: shake 0.3s ease;
+}
+
+.lluvia-sun {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.4rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.45), 0 0 0 22px rgba(255, 255, 255, 0.25);
+}
+
+.lluvia-sun::before {
+  content: "";
+  position: absolute;
+  inset: -9rem;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.28) 0 8deg, transparent 8deg 24deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 22%, #000 30%, transparent 70%);
+  mask-image: radial-gradient(circle, transparent 22%, #000 30%, transparent 70%);
+  animation: sunSpin 80s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sunSpin {
+  to { transform: rotate(1turn); }
+}
+
+.cloud {
+  position: absolute;
+  top: var(--top, 15%);
+  left: var(--left, 10%);
+  width: 110px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--paper);
+  transform: scale(var(--scale, 1));
+  animation: cloudDrift 7s ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.cloud::before {
+  left: 18px;
+  top: -16px;
+  width: 42px;
+  height: 42px;
+}
+
+.cloud::after {
+  right: 18px;
+  top: -10px;
+  width: 30px;
+  height: 30px;
+}
+
+@keyframes cloudDrift {
+  to {
+    transform: translateX(18px) scale(var(--scale, 1));
+  }
+}
+
+.lluvia-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 17%;
+  border-radius: 50% 50% 0 0 / 1.5rem 1.5rem 0 0;
+  background-color: var(--accent);
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 22px, transparent 22px 44px);
+  box-shadow: inset 0 5px 0 rgba(255, 255, 255, 0.45);
+}
+
+.catch-basket {
+  position: absolute;
+  bottom: 7%;
+  left: 0;
+  z-index: 12;
+  width: clamp(7rem, 26%, 11rem);
+  aspect-ratio: 122 / 88;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.catch-basket-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 5px rgba(var(--ink-rgb), 0.25));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.catch-basket.is-hit {
+  animation: basketHit 0.32s ease;
+}
+
+.catch-basket.is-catch {
+  animation: basketBounce 0.24s ease;
+}
+
+@keyframes basketHit {
+  0%,
+  100% {
+    transform: translateX(var(--basket-x, 0)) rotate(0);
+  }
+  25% {
+    transform: translateX(var(--basket-x, 0)) rotate(-4deg);
+  }
+  65% {
+    transform: translateX(var(--basket-x, 0)) rotate(4deg);
+  }
+}
+
+@keyframes basketBounce {
+  50% {
+    transform: translateX(var(--basket-x, 0)) translateY(-6px);
+  }
+}
+
+.falling-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.falling-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 56px;
+  will-change: transform;
+}
+
+.falling-item--power {
+  width: 60px;
+  height: 60px;
+}
+
+.falling-art {
+  width: 100%;
+  height: 100%;
+  transform: rotate(var(--rot, 0deg));
+}
+
+.falling-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 4px rgba(var(--ink-rgb), 0.25));
+}
+
+.falling-item.is-poof {
+  animation: poof 0.24s ease forwards;
+}
+
+@keyframes poof {
+  to {
+    opacity: 0;
+    transform: scale(0.4) rotate(18deg);
+  }
+}
+
+.lluvia-board .game-overlay,
+.lluvia-board .countdown {
+  border-radius: calc(var(--board-radius) - 4px);
+}

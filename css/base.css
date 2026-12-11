@@ -1,0 +1,199 @@
+:root {
+  --shadow-sm: 0 3px 0 var(--shadow-tint), 0 8px 14px -6px rgba(var(--ink-rgb), 0.16);
+  --shadow-md: 0 6px 0 var(--shadow-tint), 0 16px 26px -10px rgba(var(--ink-rgb), 0.22);
+  --shadow-lg: 0 8px 0 var(--shadow-tint), 0 26px 40px -14px rgba(var(--ink-rgb), 0.28);
+
+  --sticker: drop-shadow(2px 0 0 var(--white)) drop-shadow(-2px 0 0 var(--white))
+    drop-shadow(0 2px 0 var(--white)) drop-shadow(0 -2px 0 var(--white))
+    drop-shadow(0 5px 6px rgba(var(--ink-rgb), 0.24));
+
+  --radius-md: 22px;
+  --radius-lg: 32px;
+  --radius-xl: 44px;
+  --blob: 58% 42% 52% 48% / 46% 54% 46% 54%;
+  --tap: 3rem;
+  --rim: 4px solid var(--white);
+
+  --font-hero: "Lilita One", system-ui, sans-serif;
+  --font-display: "Lilita One", "Balsamiq Sans", system-ui, sans-serif;
+  --font-body: "Balsamiq Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-xs: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --fs-sm: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  --fs-md: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --fs-xl: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--cream);
+  background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.6px);
+  background-size: 28px 28px;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+body[data-view="game"] {
+  overscroll-behavior: none;
+}
+
+body[data-view="game"] :is(.site-header, .site-footer, .dock, .wave) {
+  display: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--coral);
+  color: var(--ink);
+}
+
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--rot, 0deg));
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-3px);
+  }
+  40% {
+    transform: translateX(3px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(1px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

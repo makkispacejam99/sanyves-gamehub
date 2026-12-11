@@ -1,0 +1,223 @@
+.view {
+  animation: fadeUp 0.35s ease;
+}
+
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0;
+  padding-top: max(1.5rem, calc(env(safe-area-inset-top) + 0.75rem));
+  padding-bottom: 0.5rem;
+  transform: translateX(-50%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand-icon {
+  padding-right: 3px;
+  width: 3rem;
+}
+
+.brand-name {
+  display: grid;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: 1;
+}
+
+.brand-name small {
+  margin-top: 0.2rem;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-header .btn,
+.game-topbar .btn {
+  border-color: var(--white);
+  background: color-mix(in srgb, var(--white) 55%, transparent);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--rose-deep);
+}
+
+.site-header .btn:hover,
+.game-topbar .btn:hover {
+  background: var(--white);
+  box-shadow: 0 6px 0 var(--rose-deep);
+}
+
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+  z-index: 60;
+  display: flex;
+  gap: 0.2rem;
+  width: min(26rem, calc(100% - 1.5rem));
+  padding: 0.4rem;
+  transform: translateX(-50%);
+  border: 3px solid var(--white);
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--white) 82%, transparent);
+  box-shadow: 0 8px 0 var(--lilac-deep), 0 18px 28px -14px rgba(var(--ink-rgb), 0.35);
+  backdrop-filter: blur(12px);
+}
+
+.dock-item {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  align-content: center;
+  gap: 0.1rem;
+  min-height: 3.5rem;
+  padding: 0.3rem 0.25rem;
+  border: 2px solid transparent;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.1;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dock-item img {
+  width: 1.7rem;
+  height: 1.7rem;
+  object-fit: contain;
+}
+
+.dock-item:hover {
+  background: var(--rose-soft);
+  color: var(--ink);
+}
+
+.dock-item.is-active {
+  border-color: var(--white);
+  background: var(--lilac);
+  color: var(--purple-deep);
+  box-shadow: 0 4px 0 var(--lilac-deep);
+  transform: translateY(-5px) rotate(-2deg);
+}
+
+body[data-view="hub"] #toast-stack {
+  bottom: calc(7.5rem + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  .site-header {
+    width: min(1180px, calc(100% - 2.75rem));
+  }
+
+  .dock {
+    bottom: max(1.75rem, calc(env(safe-area-inset-bottom) + 0.9rem));
+    width: min(26rem, calc(100% - 2.5rem));
+    background: color-mix(in srgb, var(--white) 92%, transparent);
+    backdrop-filter: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  .site-header {
+    padding-top: max(0.75rem, calc(env(safe-area-inset-top) + 0.4rem));
+  }
+
+  .brand-icon {
+    width: 2.25rem;
+  }
+
+  .brand-name {
+    font-size: var(--fs-md);
+  }
+
+  .brand-name small {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+
+  .site-header .btn--icon {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .dock {
+    bottom: max(1.1rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+    width: min(17rem, calc(100% - 2.5rem));
+    padding: 0.25rem;
+    border-width: 2px;
+    border-radius: 24px;
+    box-shadow: 0 5px 0 var(--lilac-deep), 0 14px 22px -14px rgba(var(--ink-rgb), 0.35);
+  }
+
+  .dock-item {
+    gap: 0;
+    min-height: 2.5rem;
+    padding: 0.2rem;
+    border-radius: 17px;
+  }
+
+  .dock-item span {
+    display: none;
+  }
+
+  .dock-item img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .dock-item.is-active {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 380px) {
+  .site-header {
+    padding-top: max(0.5rem, calc(env(safe-area-inset-top) + 0.25rem));
+  }
+
+  .brand-icon {
+    width: 2rem;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+  }
+
+  .brand-name small {
+    font-size: 0.65rem;
+  }
+
+  .site-header .btn--icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .dock {
+    padding: 0.25rem;
+  }
+
+  .dock-item {
+    min-height: 2.4rem;
+  }
+
+  .dock-item img {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+}

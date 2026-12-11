@@ -1,0 +1,11 @@
+name = "sanyves-api"
+main = "index.js"
+compatibility_date = "2025-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sanyves-scores"
+database_id = "PEGA_AQUI_EL_ID"
+
+[vars]
+ALLOWED_ORIGINS = "https://TUUSUARIO.github.io"

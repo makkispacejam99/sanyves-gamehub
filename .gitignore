@@ -1,0 +1,6 @@
+# Carpetas locales
+.freebuff/
+node_modules/
+
+# Originales de audio sin comprimir (la app usa los .mp3/.ogg)
+assets/audio/*.wav

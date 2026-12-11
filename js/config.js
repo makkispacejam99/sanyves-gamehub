@@ -1,0 +1,6 @@
+// Configuración de la API y del ranking
+
+window.SYG_CONFIG = {
+  API_URL: "",
+  LEADERBOARD_LIMIT: 50,
+};

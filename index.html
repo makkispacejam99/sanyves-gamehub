@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Game Hub del Centro de Nutrición San YVES"
+    />
+    <meta name="theme-color" content="#f9d8d3" />
+
+    <title>Espacio de Juegos - San YVES</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/food/ui/Favicon.png" />
+    <link rel="apple-touch-icon" href="assets/food/ui/Favicon.png" />
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&amp;family=Lilita+One&amp;display=swap" />
+    <link rel="stylesheet" href="css/palette.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/hero-art.css" />
+    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/game-card-art.css" />
+    <link rel="stylesheet" href="css/guide.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/scoreboard.css" />
+    <link rel="stylesheet" href="css/feedback.css" />
+    <link rel="stylesheet" href="css/modal.css" />
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="stylesheet" href="css/cruce.css" />
+    <link rel="stylesheet" href="css/cruce-baskets.css" />
+    <link rel="stylesheet" href="css/lluvia.css" />
+    <link rel="stylesheet" href="css/lluvia-hud.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#/inicio" aria-label="San YVES Game Hub, ir al inicio">
+        <img class="brand-icon" src="assets/food/ui/Favicon.png">
+        <span class="brand-name">SAN YVES <small>Espacio de Juegos</small></span>
+      </a>
+      <button class="btn btn--ghost btn--icon" data-sound-toggle aria-label="Silenciar sonido" type="button">
+        <img class="ui-icon" data-sound-icon src="assets/food/ui/Sound_on.png" alt="" aria-hidden="true" />
+      </button>
+    </header>
+
+    <main id="app">
+      <section id="view-hub" class="view">
+        <section class="hero" id="inicio">
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <span class="eyebrow">Centro de Nutrición San YVES</span>
+              <h1 class="hero-title">Juega y <br /><em>Aprende</em></h1>
+              <p class="hero-lead">
+                Aprende a comer mejor jugando, descubre qué alimentos disfrutar todos los días y cuáles dejar para de vez en cuando.
+              </p>
+              <button class="hero-scroll" type="button" data-scroll="juegos">
+                <span>Desliza para explorar</span>
+                <span class="hero-scroll-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M12 5v14" />
+                    <path d="m6 13 6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+              <span class="hero-hi">¿Listo para aprender?</span>
+              <span class="hero-star hero-star--1">✦</span>
+              <span class="hero-star hero-star--2">✦</span>
+              <span class="hero-star hero-star--3">✦</span>
+
+              <figure class="food-tile food-tile--tall">
+                <img src="assets/food/daily/Manzana.png" alt="" />
+                <figcaption>Frutas</figcaption>
+              </figure>
+              <figure class="food-tile food-tile--daily">
+                <img src="assets/food/daily/Brocoli.png" alt="" />
+                <figcaption>Verduras</figcaption>
+              </figure>
+              <figure class="food-tile food-tile--moderate">
+                <img src="assets/food/moderately/Pan.png" alt="" />
+                <figcaption>Carbohidratos</figcaption>
+              </figure>
+              <figure class="food-tile food-tile--occasional">
+                <img src="assets/food/occasionally/Pizza.png" alt="" />
+                <figcaption>Snacks</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <div class="wave wave--rose-paper" aria-hidden="true">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+            <path d="M0 44c120 38 240 52 360 34s240-62 360-58 240 56 360 60 240-26 360-44v84H0Z" />
+          </svg>
+        </div>
+
+        <section class="section section--games" id="juegos">
+          <div class="section-inner">
+            <div class="section-heading">
+              <span class="eyebrow">Elige tu reto</span>
+              <h2>Una nueva forma de aprender</h2>
+              <p>
+                Juega partidas cortas y refuerza tu educación nutricional de una manera distinta.
+              </p>
+            </div>
+
+            <div class="game-grid">
+              <article class="game-card game-card--cruce">
+                <div class="game-card-art" aria-hidden="true">
+                  <span class="game-card-badge">Memoria</span>
+                  <img class="art-food" loading="lazy" decoding="async" src="assets/food/daily/Tomate.png" alt="" />
+                  <img class="art-food" loading="lazy" decoding="async" src="assets/food/moderately/Pan.png" alt="" />
+                  <img class="art-food" loading="lazy" decoding="async" src="assets/food/daily/Brocoli.png" alt="" />
+                  <img class="art-food" loading="lazy" decoding="async" src="assets/food/occasionally/Chocolate.png" alt="" />
+                  <img class="art-food" loading="lazy" decoding="async" src="assets/food/occasionally/Galleta.png" alt="" />
+                  <img class="art-food" loading="lazy" decoding="async" src="assets/food/moderately/Tortilla.png" alt="" />
+                </div>
+                <div class="game-card-body">
+                  <h3>A la Cesta</h3>
+                  <p>
+                    Los alimentos viajan por una cinta cada vez más rápida.
+                    Tómalos y colócalos en la cesta correcta antes de que se
+                    escapen.
+                  </p>
+                  <div class="game-card-meta">
+                    <span class="tag">Clasificación</span>
+                    <span class="tag">Reflejos</span>
+                    <span class="tag">2–4 min</span>
+                  </div>
+                  <a class="btn btn--primary" href="#/cruce">Jugar</a>
+                </div>
+              </article>
+
+              <article class="game-card game-card--lluvia">
+                <div class="game-card-art" aria-hidden="true">
+                  <span class="game-card-badge">Arcade</span>
+                  <img class="art-food" loading="lazy" decoding="async" src="assets/food/daily/Manzana.png" alt="" />
+                  <img class="art-food" loading="lazy" decoding="async" src="assets/food/daily/Zanahoria.png" alt="" />
+                  <img class="art-food" loading="lazy" decoding="async" src="assets/food/occasionally/Pizza.png" alt="" />
+                  <img class="art-food" loading="lazy" decoding="async" src="assets/food/daily/Pescado.png" alt="" />
+                  <img class="art-food" loading="lazy" decoding="async" src="assets/food/occasionally/Galleta.png" alt="" />
+                </div>
+                <div class="game-card-body">
+                  <h3>Lluvia de Comida</h3>
+                  <p>
+                    Mueve la cesta, atrapa la comida saludable y esquiva la comida
+                    chatarra.
+                  </p>
+                  <div class="game-card-meta">
+                    <span class="tag">Movimiento</span>
+                    <span class="tag">Atrapa</span>
+                    <span class="tag">1–2 min</span>
+                  </div>
+                  <a class="btn btn--yellow" href="#/lluvia">Jugar</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <div class="wave wave--paper-lilac" aria-hidden="true">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+            <path d="M0 70c140-34 260-54 400-30s250 64 400 54 240-62 380-56 190 30 260 42v40H0Z" />
+          </svg>
+        </div>
+
+        <section class="section section--guide" id="guia">
+          <div class="section-inner">
+            <div class="section-heading">
+              <span class="eyebrow">Semáforo nutricional</span>
+              <h2>¿Cada cuánto toca comerlos?</h2>
+              <p>
+                No hay comidas prohibidas, la clave está en cuándo y qué tan seguido las eliges.
+              </p>
+            </div>
+
+            <div class="guide-grid">
+              <article class="guide-card guide-card--green">
+                <h3><span class="guide-dot"></span>Diario</h3>
+                <p>
+                  Frutas, verduras, huevo y pescado. Son la base de una
+                  alimentación sana.
+                </p>
+                <div class="guide-examples" aria-hidden="true">
+                  <img loading="lazy" decoding="async" src="assets/food/daily/Zanahoria.png" alt="" />
+                  <img loading="lazy" decoding="async" src="assets/food/daily/Brocoli.png" alt="" />
+                  <img loading="lazy" decoding="async" src="assets/food/daily/Pescado.png" alt="" />
+                  <img loading="lazy" decoding="async" src="assets/food/daily/Manzana.png" alt="" />
+                  <span>y más</span>
+                </div>
+              </article>
+
+              <article class="guide-card guide-card--yellow">
+                <h3><span class="guide-dot"></span>Moderado</h3>
+                <p>
+                  Pan, arroz, tortilla, papa, maíz y leche. Se disfrutan en
+                  porciones medidas.
+                </p>
+                <div class="guide-examples" aria-hidden="true">
+                  <img loading="lazy" decoding="async" src="assets/food/moderately/Pan.png" alt="" />
+                  <img loading="lazy" decoding="async" src="assets/food/moderately/Arroz.png" alt="" />
+                  <img loading="lazy" decoding="async" src="assets/food/moderately/Tortilla.png" alt="" />
+                  <img loading="lazy" decoding="async" src="assets/food/moderately/Leche.png" alt="" />
+                  <span>y más</span>
+                </div>
+              </article>
+
+              <article class="guide-card guide-card--red">
+                <h3><span class="guide-dot"></span>Ocasional</h3>
+                <p>
+                  Chocolate, galletas, croissant, refresco, hamburguesa y pizza.
+                  Para ocasiones especiales, no todos los días.
+                </p>
+                <div class="guide-examples" aria-hidden="true">
+                  <img loading="lazy" decoding="async" src="assets/food/occasionally/Chocolate.png" alt="" />
+                  <img loading="lazy" decoding="async" src="assets/food/occasionally/Galleta.png" alt="" />
+                  <img loading="lazy" decoding="async" src="assets/food/occasionally/Soda.png" alt="" />
+                  <img loading="lazy" decoding="async" src="assets/food/occasionally/Hamburgesa.png" alt="" />
+                  <span>y más</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <div class="wave wave--lilac-paper" aria-hidden="true">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+            <path d="M0 58c160 44 300 46 440 20s250-58 390-42 250 64 390 56 160-30 220-42v70H0Z" />
+          </svg>
+        </div>
+
+        <section class="section section--scores" id="puntajes">
+          <div class="section-inner">
+            <div class="section-heading section-heading--row">
+              <div>
+                <span class="eyebrow">Ranking</span>
+                <h2>Tabla de puntajes</h2>
+                <p>Los mejores de cada minijuego. ¿Te animas a entrar?</p>
+              </div>
+              <div class="score-tools">
+                <span class="source-badge is-local" id="score-source">Local</span>
+                <button
+                  class="btn btn--ghost btn--icon"
+                  id="score-refresh"
+                  type="button"
+                  aria-label="Actualizar tabla"
+                >
+                  ↻
+                </button>
+              </div>
+            </div>
+
+            <div class="scoreboard-card">
+              <div class="score-toolbar">
+                <div class="filter-group" role="group" aria-label="Filtrar por minijuego">
+                  <button class="filter-btn is-active" data-game-filter="all" type="button">
+                    Todos
+                  </button>
+                  <button class="filter-btn" data-game-filter="cruce" type="button">
+                    A la Cesta
+                  </button>
+                  <button class="filter-btn" data-game-filter="lluvia" type="button">
+                    Lluvia de Comida
+                  </button>
+                </div>
+                <span class="tag">Top 50</span>
+              </div>
+
+              <div class="score-table-wrap">
+                <table class="score-table" id="score-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Jugador</th>
+                      <th>Juego</th>
+                      <th>Puntos</th>
+                      <th class="col-difficulty">Dificultad</th>
+                      <th class="col-date">Fecha</th>
+                    </tr>
+                  </thead>
+                  <tbody id="score-body"></tbody>
+                </table>
+
+                <div class="score-empty" id="score-empty" hidden>
+                  <strong>Aún no hay puntajes</strong>
+                  <p>Juega una partida y guarda tu nombre para aparecer aquí.</p>
+                  <button class="btn btn--primary" data-scroll="juegos" type="button">Jugar ahora</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="view-game" class="view" hidden>
+        <div id="game-root"></div>
+      </section>
+    </main>
+
+    <div class="wave wave--paper-mint" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
+        <path d="M0 62c130-36 260-50 400-26s260 58 410 44 250-58 390-52 170 26 240 40v52H0Z" />
+      </svg>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img loading="lazy" decoding="async" src="assets/food/daily/Brocoli.png" alt="" />
+          Centro de Nutrición San YVES
+        </div>
+        <p class="footer-note">Aprender a comer también es jugar. Hecho con cariño.</p>
+      </div>
+    </footer>
+
+    <nav class="dock" aria-label="Navegación principal">
+      <button class="dock-item is-active" data-scroll="inicio" type="button" aria-label="Inicio">
+        <img src="assets/food/ui/Home.png" alt="" /><span>Inicio</span>
+      </button>
+      <button class="dock-item" data-scroll="juegos" type="button" aria-label="Juegos">
+        <img src="assets/food/ui/Play.png" alt="" /><span>Juegos</span>
+      </button>
+      <button class="dock-item" data-scroll="guia" type="button" aria-label="Guía">
+        <img src="assets/food/ui/Help.png" alt="" /><span>Guía</span>
+      </button>
+      <button class="dock-item" data-scroll="puntajes" type="button" aria-label="Puntajes">
+        <img src="assets/food/ui/Trophy.png" alt="" /><span>Puntajes</span>
+      </button>
+    </nav>
+
+    <div id="modal-root"></div>
+    <div id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/core/utils.js"></script>
+    <script defer src="js/core/storage.js"></script>
+    <script defer src="js/core/audio.js"></script>
+    <script defer src="js/core/api.js"></script>
+    <script defer src="js/core/scores.js"></script>
+    <script defer src="js/core/ui.js"></script>
+    <script defer src="js/core/game-kit.js"></script>
+    <script defer src="js/core/orientation.js"></script>
+    <script defer src="js/core/result.js"></script>
+    <script defer src="js/data/foods.js"></script>
+    <script defer src="js/games/cruce/config.js"></script>
+    <script defer src="js/games/cruce/board.js"></script>
+    <script defer src="js/games/cruce/controls.js"></script>
+    <script defer src="js/games/cruce/rules.js"></script>
+    <script defer src="js/games/cruce/index.js"></script>
+    <script defer src="js/games/lluvia/config.js"></script>
+    <script defer src="js/games/lluvia/board.js"></script>
+    <script defer src="js/games/lluvia/controls.js"></script>
+    <script defer src="js/games/lluvia/rules.js"></script>
+    <script defer src="js/games/lluvia/index.js"></script>
+    <script defer src="js/hub.js"></script>
+    <script defer src="js/main.js"></script>
+  </body>
+</html>

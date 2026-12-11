@@ -1,0 +1,226 @@
+.btn {
+  --btn-bg: var(--white);
+  --btn-edge: var(--neutral-edge);
+  --btn-shine: color-mix(in srgb, var(--white) 65%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  padding: 0.7rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.1;
+  box-shadow: 0 5px 0 var(--btn-edge), inset 0 3px 0 var(--btn-shine);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--btn-edge), inset 0 3px 0 var(--btn-shine);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--btn-edge), inset 0 3px 0 var(--btn-shine);
+    filter: brightness(1.03);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(5px);
+    box-shadow: 0 0 0 var(--btn-edge), inset 0 3px 0 var(--btn-shine);
+  }
+}
+
+.btn--primary {
+  --btn-bg: var(--coral);
+  --btn-edge: var(--coral-deep);
+}
+
+.btn--purple {
+  --btn-bg: var(--purple);
+  --btn-edge: var(--purple-deep);
+  color: var(--white);
+}
+
+.btn--yellow {
+  --btn-bg: var(--yellow);
+  --btn-edge: var(--yellow-edge);
+}
+
+.btn--red {
+  --btn-bg: var(--red-deep);
+  --btn-edge: color-mix(in srgb, var(--red-deep) 75%, var(--ink));
+  color: var(--white);
+}
+
+.btn--ghost {
+  --btn-edge: transparent;
+  --btn-shine: transparent;
+  border: 2.5px solid currentColor;
+  background: transparent;
+}
+
+.btn--ghost:hover {
+  background: color-mix(in srgb, var(--white) 65%, transparent);
+}
+
+.btn--icon {
+  width: var(--tap);
+  height: var(--tap);
+  min-height: 0;
+  padding: 0;
+  border-radius: 16px;
+}
+
+.btn--lg {
+  min-height: 3.5rem;
+  padding: 0.9rem 2rem;
+  font-size: var(--fs-md);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.ui-icon {
+  width: 1.25em;
+  height: 1.25em;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.btn--icon .ui-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 1rem;
+  border: 3px solid var(--white);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  background: var(--lilac);
+  color: var(--purple-deep);
+  font-size: var(--fs-xs);
+  font-weight: bolder;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 0 var(--lilac-deep);
+  transform: rotate(-2deg);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--tag-bg, var(--cream-deep));
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill--green {
+  background: var(--green-soft);
+  color: var(--green-deep);
+}
+
+.pill--yellow {
+  background: var(--yellow-soft);
+  color: var(--yellow-ink);
+}
+
+.pill--red {
+  background: var(--red-soft);
+  color: var(--red-deep);
+}
+
+.pill--neutral {
+  background: var(--lilac-soft);
+  color: var(--purple-deep);
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  text-align: left;
+}
+
+.field label {
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.field input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0.7rem 1rem;
+  border: 3px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px var(--coral-soft);
+}
+
+.field input::placeholder {
+  color: var(--ink-faint);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+

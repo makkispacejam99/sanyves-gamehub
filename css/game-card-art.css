@@ -1,0 +1,70 @@
+.game-card-art .art-food {
+    transform: rotate(var(--food-rotation, 0deg));
+    animation-delay: var(--food-delay, 0s);
+}
+
+.game-card--cruce .art-food:nth-of-type(1) {
+    top: 14%;
+    --food-rotation: -8deg;
+    --food-delay: -1s;
+}
+
+.game-card--cruce .art-food:nth-of-type(2) {
+    top: 42%;
+    --food-rotation: 4deg;
+    --food-delay: -3.5s;
+}
+
+.game-card--cruce .art-food:nth-of-type(3) {
+    top: 70%;
+    --food-rotation: 9deg;
+    --food-delay: -6s;
+}
+
+.game-card--cruce .art-food:nth-of-type(4) {
+    top: 14%;
+    --food-rotation: -6deg;
+    --food-delay: -5.5s;
+}
+
+.game-card--cruce .art-food:nth-of-type(5) {
+    top: 42%;
+    --food-rotation: 7deg;
+    --food-delay: -8s;
+}
+
+.game-card--cruce .art-food:nth-of-type(6) {
+    top: 70%;
+    --food-rotation: -5deg;
+    --food-delay: -2s;
+}
+
+.game-card--lluvia .art-food:nth-of-type(1) {
+    left: 6%;
+    --food-rotation: -10deg;
+    --food-delay: -0.5s;
+}
+
+.game-card--lluvia .art-food:nth-of-type(2) {
+    left: 24%;
+    --food-rotation: 7deg;
+    --food-delay: -2.6s;
+}
+
+.game-card--lluvia .art-food:nth-of-type(3) {
+    left: 42%;
+    --food-rotation: 5deg;
+    --food-delay: -4.6s;
+}
+
+.game-card--lluvia .art-food:nth-of-type(4) {
+    left: 60%;
+    --food-rotation: -4deg;
+    --food-delay: -1.5s;
+}
+
+.game-card--lluvia .art-food:nth-of-type(5) {
+    left: 78%;
+    --food-rotation: 12deg;
+    --food-delay: -3.6s;
+}
