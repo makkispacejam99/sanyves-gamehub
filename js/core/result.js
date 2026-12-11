@@ -140,7 +140,7 @@ window.SYG = window.SYG || {};
         ? "Guardado en este dispositivo. Se sincronizará al recuperar conexión."
         : result.kept === false
         ? "Puntaje enviado. No entró al top 50 de este juego."
-        : "¡Listo! Tu puntaje ya está en la tabla.";
+        : "¡Listo! Tu puntaje quedó guardado en el ranking.";
       status.className = "result-status is-success";
       SYG.Audio.sfx("success");
     });

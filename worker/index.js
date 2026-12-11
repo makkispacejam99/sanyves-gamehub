@@ -1,7 +1,8 @@
-// API de puntajes: ranking top 50 por juego
+// API de puntajes: ranking top 5 por juego (top 50 al filtrar un juego)
 const GAMES = ["cruce", "lluvia"];
 const DIFFICULTIES = ["easy", "normal", "hard"];
 const MAX_LIMIT = 50;
+const TOP_PER_GAME = 5;
 const MAX_SCORE = 1000000;
 const RATE_MS = 2000;
 
@@ -52,16 +53,31 @@ async function listScores(env, url, headers) {
     return json({ ok: false, reason: "game" }, 400, headers);
   }
 
-  const raw = Number(url.searchParams.get("limit"));
-  const limit = Math.min(MAX_LIMIT, Math.max(1, Number.isFinite(raw) && raw > 0 ? Math.round(raw) : MAX_LIMIT));
+  const order = "order by score desc, created_at asc, id asc";
+  const columns = "id, player_name, game, score, difficulty, created_at";
 
-  const select = `select id, player_name, game, score, difficulty, created_at
-    from scores`;
-  const order = "order by score desc, created_at asc, id asc limit ?";
-
-  const statement = game
-    ? env.DB.prepare(`${select} where game = ? ${order}`).bind(game, limit)
-    : env.DB.prepare(`${select} ${order}`).bind(limit);
+  let statement;
+  if (game) {
+    const raw = Number(url.searchParams.get("limit"));
+    const limit = Math.min(
+      MAX_LIMIT,
+      Math.max(1, Number.isFinite(raw) && raw > 0 ? Math.round(raw) : MAX_LIMIT)
+    );
+    statement = env.DB.prepare(
+      `select ${columns} from scores where game = ? ${order} limit ?`
+    ).bind(game, limit);
+  } else {
+    // Sin filtro: los 5 mejores de cada juego, ordenados por puntaje
+    statement = env.DB.prepare(
+      `select ${columns} from (
+         select ${columns},
+           row_number() over (
+             partition by game ${order}
+           ) as place
+         from scores
+       ) where place <= ? ${order}`
+    ).bind(TOP_PER_GAME);
+  }
 
   const result = await statement.all();
   return json({ ok: true, data: result.results || [] }, 200, headers);

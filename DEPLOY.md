@@ -6,7 +6,8 @@ tarjeta.
 
 La API vive en un Worker de Cloudflare y guarda los puntajes en D1 (SQLite).
 El Worker conserva solo los **50 mejores puntajes de cada juego**: al entrar uno
-nuevo, el que queda en la posición 51 se borra automáticamente.
+nuevo, el que queda en la posición 51 se borra automáticamente. La tabla muestra
+los **5 mejores de cada juego** en el filtro **Todos**, y hasta 50 al filtrar uno.
 
 ---
 
@@ -105,8 +106,11 @@ Si la etiqueta sigue en **Local**:
 - D1 gratuito: 100.000 escrituras y 5 millones de lecturas al día.
 - El Worker limita a 1 envío cada 2 segundos por IP y valida nombre, juego,
   puntaje y dificultad.
-- También se limita la lectura a 50 filas y el cuerpo del envío a 2 KB.
-- Para cambiar el límite de 50, ajusta `MAX_LIMIT` en `worker/index.js` y
+- También se limita la lectura a 50 filas por juego (5 por juego en **Todos**)
+  y el cuerpo del envío a 2 KB.
+- Para cambiar cuántos puestos muestra el filtro **Todos**, ajusta
+  `TOP_PER_GAME` en `worker/index.js` y `LEADERBOARD_PER_GAME` en
+  `js/config.js`. Para cambiar el tope guardado, ajusta `MAX_LIMIT` en `worker/index.js` y
   `LEADERBOARD_LIMIT` en `js/config.js`.
 - Para exportar los datos: **D1 → sanyves-scores → Export** descarga el `.sqlite`.
 - Para actualizar la API, edita el código del Worker y vuelve a desplegar. No

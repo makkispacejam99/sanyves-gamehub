@@ -81,6 +81,7 @@ en [DEPLOY.md](DEPLOY.md). Cuando tengas la URL, pégala en `js/config.js`:
 window.SYG_CONFIG = {
   API_URL: "https://sanyves-api.tu-subdominio.workers.dev",
   LEADERBOARD_LIMIT: 50,
+  LEADERBOARD_PER_GAME: 5,
 };
 ```
 
@@ -107,7 +108,8 @@ ffmpeg -i sfx_clock1.wav -b:a 96k sfx_clock1.mp3
 ## Notas
 
 - Los puntajes se guardan con el nombre del jugador (máximo 16 caracteres).
-- La tabla admite filtros por minijuego y muestra el top 50 de cada juego.
+- La tabla admite filtros por minijuego: **Todos** muestra los 5 mejores de
+  cada juego y cada filtro muestra hasta 50 de ese juego.
 - El botón 🔊 del encabezado y de cada juego silencia la música y los efectos;
   la preferencia se conserva entre visitas.
 - No hay alimentos prohibidos: la guía habla de frecuencias, no de culpa.

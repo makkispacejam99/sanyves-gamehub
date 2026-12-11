@@ -104,10 +104,21 @@ window.SYG = window.SYG || {};
     }
   }
 
+  function topPerGame(rows, perGame) {
+    const seen = {};
+    return rows.filter((row) => {
+      seen[row.game] = (seen[row.game] || 0) + 1;
+      return seen[row.game] <= perGame;
+    });
+  }
+
   async function list({ game = null } = {}) {
+    const cfg = window.SYG_CONFIG || {};
+    const limit = cfg.LEADERBOARD_LIMIT || 50;
+    const perGame = cfg.LEADERBOARD_PER_GAME || 5;
+
     if (SYG.Api.configured) {
-      const limit = window.SYG_CONFIG?.LEADERBOARD_LIMIT || 50;
-      const remote = await SYG.Api.fetchScores({ game, limit });
+      const remote = await SYG.Api.fetchScores({ game, limit: game ? limit : perGame });
       if (remote.ok) {
         return {
           source: "online",
@@ -116,9 +127,11 @@ window.SYG = window.SYG || {};
       }
     }
 
-    const rows = getLocal()
+    const sorted = getLocal()
       .filter((row) => !game || row.game === game)
-      .sort((a, b) => b.score - a.score || new Date(a.createdAt) - new Date(b.createdAt))
+      .sort((a, b) => b.score - a.score || new Date(a.createdAt) - new Date(b.createdAt));
+    const rows = (game ? sorted : topPerGame(sorted, perGame))
+      .slice(0, limit)
       .map(normalizeLocal);
 
     return { source: "local", rows };
