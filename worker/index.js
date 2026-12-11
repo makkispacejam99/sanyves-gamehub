@@ -1,4 +1,3 @@
-// API de puntajes: ranking top 5 por juego (top 50 al filtrar un juego)
 const GAMES = ["cruce", "lluvia"];
 const DIFFICULTIES = ["easy", "normal", "hard"];
 const MAX_LIMIT = 50;

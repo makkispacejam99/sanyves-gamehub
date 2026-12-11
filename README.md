@@ -1,6 +1,6 @@
 # San YVES · Game Hub
 
-Game Hub del **Centro de Nutrición San YVES**. Dos minijuegos educativos para
+Game Hub del **Centro de Nutrición San YVES**. Actualmente contiene 2 minijuegos educativos para
 aprender a clasificar los alimentos con el semáforo nutricional, más una tabla
 de puntajes compartida.
 
@@ -89,21 +89,6 @@ Con la API activa, el ranking conserva solo los 50 mejores puntajes de cada
 juego. Si un jugador guarda sin conexión, el puntaje queda pendiente en el
 dispositivo y se sincroniza al volver.
 
-## Reemplazar alimentos y sonidos
-
-- Los sprites viven en `assets/food/`. Cada entrada de `js/data/foods.js` tiene
-  su ruta y su categoría (`daily`, `moderate`, `occasional`).
-- La música y el volumen se ajustan en `MUSIC`, al inicio de
-  `js/core/audio.js`. El hub queda en silencio y cada juego tiene su propia
-  pista (`cruce` y `lluvia`); si dejas una ruta vacía, ese contexto no suena.
-- Los efectos se reproducen desde `assets/audio/sfx_*.{ogg,mp3}`.
-- Los `.wav` se conservan solo como originales de edición y no se descargan. Si
-  cambias un sonido, exporta el MP3 y actualiza la ruta en `js/core/audio.js`:
-
-```bash
-ffmpeg -i bg_music1.wav -b:a 128k bg_music1.mp3
-ffmpeg -i sfx_clock1.wav -b:a 96k sfx_clock1.mp3
-```
 
 ## Notas
 
