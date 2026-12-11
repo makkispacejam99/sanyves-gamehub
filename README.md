@@ -10,9 +10,9 @@ de puntajes compartida.
 Los alimentos avanzan por una cinta que se acelera con el tiempo. Hay que
 seleccionarlos y soltarlos en la cesta correcta:
 
-- 🟢 **Diario**
-- 🟡 **Moderado**
-- 🔴 **Ocasional**
+- **Diario** (verde)
+- **Moderado** (amarillo)
+- **Ocasional** (rojo)
 
 La cinta gana velocidad, los aciertos seguidos suben el combo y colocar rápido
 da puntos extra. Si el alimento va a la cesta equivocada no se pierden puntos y
@@ -26,9 +26,9 @@ saludables. La comida chatarra resta segundos al reloj, no puntos.
 
 Potenciadores:
 
-- ⏱️ **+tiempo**
-- ✨ **x2 puntos** durante 5 segundos
-- 🧲 **imán** durante 5 segundos
+- **+tiempo**: suma 5 segundos al reloj
+- **x2 puntos** durante 5 segundos
+- **imán** durante 5 segundos
 
 En móvil el cesto se mueve arrastrando el dedo sobre el área de juego.
 
@@ -110,6 +110,7 @@ ffmpeg -i sfx_clock1.wav -b:a 96k sfx_clock1.mp3
 - Los puntajes se guardan con el nombre del jugador (máximo 16 caracteres).
 - La tabla admite filtros por minijuego: **Todos** muestra los 5 mejores de
   cada juego y cada filtro muestra hasta 50 de ese juego.
-- El botón 🔊 del encabezado y de cada juego silencia la música y los efectos;
+- El botón de sonido del encabezado y de cada juego silencia la música y los
+efectos;
   la preferencia se conserva entre visitas.
 - No hay alimentos prohibidos: la guía habla de frecuencias, no de culpa.

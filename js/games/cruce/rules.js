@@ -154,7 +154,7 @@ window.SYG = window.SYG || {};
       );
 
       const missY = item.y + state.foodSize / 2;
-      SYG.UI.floatText(els.board, state.beltLeft + 46, missY, "-20 💔", "error");
+      SYG.UI.floatText(els.board, state.beltLeft + 46, missY, "-20", "error");
       SYG.UI.burst(els.board, state.beltLeft + 8, missY, {
         color: "var(--red)",
         count: 8,
@@ -172,8 +172,8 @@ window.SYG = window.SYG || {};
       if (state.lives > 0) {
         SYG.UI.toast(
           state.lives === 1
-            ? "¡Cuidado! Te queda 1 vida ♥"
-            : `Perdiste una vida · te quedan ${state.lives} ♥`,
+            ? "¡Cuidado! Te queda 1 vida"
+            : `Perdiste una vida · te quedan ${state.lives}`,
           "error",
           1800
         );

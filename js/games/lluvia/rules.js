@@ -116,7 +116,7 @@ window.SYG = window.SYG || {};
           els.board,
           state.basketX,
           state.basketTop - 8,
-          "🧲",
+          "IMAN",
           "yellow"
         );
       }
