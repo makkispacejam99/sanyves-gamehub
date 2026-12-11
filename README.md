@@ -95,7 +95,5 @@ dispositivo y se sincroniza al volver.
 - Los puntajes se guardan con el nombre del jugador (máximo 16 caracteres).
 - La tabla admite filtros por minijuego: **Todos** muestra los 5 mejores de
   cada juego y cada filtro muestra hasta 50 de ese juego.
-- El botón de sonido del encabezado y de cada juego silencia la música y los
-efectos;
-  la preferencia se conserva entre visitas.
+- El botón de sonido del encabezado y de cada juego silencia la música y los efectos.
 - No hay alimentos prohibidos: la guía habla de frecuencias, no de culpa.
