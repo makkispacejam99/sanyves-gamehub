@@ -13,23 +13,24 @@ nuevo, el que queda en la posición 51 se borra automáticamente.
 ## 1. Crear la base de datos
 
 1. Entra a <https://dash.cloudflare.com> y crea una cuenta gratuita.
-2. En el menú, abre **Workers & Pages** (o **Compute (Workers)**) → **D1 SQL Database** → **Create**.
-3. Nombre: `sanyves-scores`. Crea la base.
+2. Abre <https://dash.cloudflare.com/?to=/:account/workers/d1> (también está en **Storage & Databases → D1 SQL Database**).
+3. Selecciona **Create database** y usa el nombre `sanyves-scores`. Crea la base.
 4. Abre la pestaña **Console** (o **Query**) de esa base.
 5. Copia todo el contenido de `worker/schema.sql`, pégalo y ejecuta (**Execute**).
+   El script se puede correr dos veces sin error: usa `create ... if not exists`.
 
 Deben quedar dos tablas: `scores` y `rate_limits`.
 
 ## 2. Crear el Worker
 
-1. En **Workers & Pages** → **Create** → **Worker**.
+1. Abre <https://dash.cloudflare.com/?to=/:account/workers-and-pages> → **Create** → **Worker**.
 2. Nombre: `sanyves-api`. Crea y despliega.
 3. Abre **Edit code**, borra el ejemplo y pega todo `worker/index.js`. Despliega (**Deploy**).
-4. Entra a **Settings → Bindings** (o **Bindings**) → **Add binding** → **D1 database**.
+4. Abre la pestaña **Bindings** → **Add binding** → **D1 database**.
    - Variable name: `DB`
    - Database: `sanyves-scores`
-   - Guarda y vuelve a desplegar.
-5. En **Settings → Variables and Secrets** (o **Variables**), agrega:
+   - Guarda y vuelve a desplegar. El Worker no funciona sin este paso.
+5. En **Settings → Variables and Secrets**, agrega:
    - Nombre: `ALLOWED_ORIGINS`
    - Valor: `https://TUUSUARIO.github.io`
 
@@ -40,6 +41,11 @@ Deben quedar dos tablas: `scores` y `rate_limits`.
 ```
 https://sanyves-api.TU-SUBDOMINIO.workers.dev
 ```
+
+Ese subdominio lo elige Cloudflare la primera vez que publicas un Worker. Está
+en la página del Worker, arriba, y también en **Settings → Domains & Routes**.
+Prueba que responde abriendo `URL/scores` en el navegador: debe devolver
+`{"ok":true,"data":[]}`.
 
 Sin `ALLOWED_ORIGINS`, la API acepta cualquier origen (útil solo para probar).
 Con el valor puesto, solo responde a tu GitHub Pages y a `localhost`.
@@ -64,7 +70,7 @@ todo lo que recibe.
 2. En el repositorio: **Settings → Pages**.
 3. En **Source** elige **Deploy from a branch**.
 4. Rama `main` y carpeta `/ (root)`. Guarda.
-5. Espera 1–2 minutos y abre:
+5. Espera 1–2 minutos (la primera vez tarda más) y abre:
 
 ```
 https://TUUSUARIO.github.io/NOMBRE-DEL-REPO/
