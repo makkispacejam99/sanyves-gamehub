@@ -8,13 +8,18 @@
       content="Game Hub del Centro de Nutrición San YVES"
     />
     <meta name="theme-color" content="#f9d8d3" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Game Hub" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="manifest.webmanifest" />
 
     <title>Espacio de Juegos - San YVES</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/food/ui/Favicon.png" />
-    <link rel="apple-touch-icon" href="assets/food/ui/Favicon.png" />
+    <link rel="apple-touch-icon" href="assets/brand/icon-192.png" />
 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&amp;family=Lilita+One&amp;display=swap" />
     <link rel="stylesheet" href="css/palette.css" />
@@ -313,7 +318,7 @@
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-brand">
-          <img loading="lazy" decoding="async" src="assets/food/daily/Brocoli.png" alt="" />
+          <img class="footer-logo" loading="lazy" decoding="async" src="assets/brand/logo.png" alt="Logotipo de San YVES" />
           Centro de Nutrición San YVES
         </div>
         <p class="footer-note">Aprender a comer también es jugar. Hecho con cariño.</p>
@@ -345,6 +350,7 @@
     <script defer src="js/core/api.js"></script>
     <script defer src="js/core/scores.js"></script>
     <script defer src="js/core/ui.js"></script>
+    <script defer src="js/core/pwa.js"></script>
     <script defer src="js/core/game-kit.js"></script>
     <script defer src="js/core/orientation.js"></script>
     <script defer src="js/core/result.js"></script>

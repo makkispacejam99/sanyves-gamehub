@@ -63,8 +63,14 @@ window.SYG = window.SYG || {};
     window.scrollTo(0, 0);
   }
 
+  function blockGameMenu(event) {
+    if (document.body.dataset.view === "game") event.preventDefault();
+  }
+
   function init() {
     SYG.UI.init();
+    SYG.PWA.init();
+    document.addEventListener("contextmenu", blockGameMenu);
     SYG.Audio.init();
     SYG.Audio.attachHover();
     SYG.Hub.init();
