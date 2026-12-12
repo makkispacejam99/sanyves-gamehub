@@ -183,7 +183,7 @@ window.SYG = window.SYG || {};
         12
       ).toFixed(1)}deg"><img src="${SYG.Foods.src(
         food
-      )}" alt="" draggable="false"></div>`;
+      )}" alt="" decoding="async" draggable="false"></div>`;
 
       const item = {
         id: SYG.Utils.uid(),
@@ -221,7 +221,7 @@ window.SYG = window.SYG || {};
       el.style.width = `${size}px`;
       el.style.height = `${size}px`;
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      el.innerHTML = `<div class="power-badge power-badge--${meta.className}"><img src="${meta.img}" alt="" draggable="false"></div>`;
+      el.innerHTML = `<div class="power-badge power-badge--${meta.className}"><img src="${meta.img}" alt="" decoding="async" draggable="false"></div>`;
 
       const item = {
         id: SYG.Utils.uid(),

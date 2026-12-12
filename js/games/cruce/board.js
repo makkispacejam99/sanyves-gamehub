@@ -127,7 +127,7 @@ window.SYG = window.SYG || {};
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       el.innerHTML = `<div class="food-art"><img src="${SYG.Foods.src(
         food
-      )}" alt="" draggable="false"></div>`;
+      )}" alt="" decoding="async" draggable="false"></div>`;
 
       const item = {
         id: SYG.Utils.uid(),
