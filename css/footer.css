@@ -24,9 +24,11 @@
 }
 
 .footer-brand img {
-  width: 2.25rem;
-  height: 2.25rem;
-  filter: var(--sticker);
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 3px 0 rgba(var(--ink-rgb), 0.16);
 }
 
 .footer-note {
