@@ -65,16 +65,32 @@ window.SYG = window.SYG || {};
     return encodeURI(food.img);
   }
 
+  const UI_SPRITES = [
+    "assets/food/ui/Cesta.png",
+    "assets/food/ui/Reloj.png",
+    "assets/food/ui/x2.png",
+    "assets/food/ui/Iman.png",
+    "assets/food/ui/Play.png",
+    "assets/food/ui/Pause.png",
+    "assets/food/ui/Home.png",
+    "assets/food/ui/Sound_on.png",
+    "assets/food/ui/Sound_off.png",
+  ];
+
   const preloaded = [];
+
+  function loadSprite(url) {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+    if (typeof img.decode === "function") img.decode().catch(() => {});
+    preloaded.push(img);
+  }
 
   function preload() {
     if (preloaded.length) return;
-    FOODS.forEach((food) => {
-      const img = new Image();
-      img.decoding = "async";
-      img.src = src(food);
-      preloaded.push(img);
-    });
+    FOODS.forEach((food) => loadSprite(src(food)));
+    UI_SPRITES.forEach(loadSprite);
   }
 
   SYG.Foods = {
